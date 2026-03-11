@@ -1,0 +1,110 @@
+﻿@* @model eBookStore.Models.subcategories
+
+@{
+    ViewData["Title"] = "Edit";
+    Layout = "~/Views/Shared/_dashboard.cshtml";
+}
+
+<h1>Edit</h1>
+
+<h4>subcategories</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="form-group">
+                <label asp-for="categoryId" class="control-label"></label>
+                <select asp-for="categoryId" class="form-control" asp-items="ViewBag.categoryId"></select>
+                <span asp-validation-for="categoryId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SubName" class="control-label"></label>
+                <input asp-for="SubName" class="form-control" />
+                <span asp-validation-for="SubName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+ *@
+@model eBookStore.Models.subcategories
+
+@{
+    ViewData["Title"] = "Edit SubCategory";
+    Layout = "~/Views/Shared/_dashboard.cshtml";
+}
+
+<div class="space-y-6 max-w-2xl">
+
+    <!-- Page Header -->
+    <div>
+        <h1 class="text-2xl font-bold text-gray-800">Edit Subcategory</h1>
+        <p class="text-sm text-gray-500">Update subcategory information below.</p>
+    </div>
+
+    <!-- Form Card -->
+    <div class="bg-white rounded-xl shadow-sm p-8">
+
+        <form asp-action="Edit" class="space-y-6">
+
+            <div asp-validation-summary="ModelOnly" class="text-red-500 text-sm"></div>
+
+            <input type="hidden" asp-for="Id" />
+
+            <!-- Category Dropdown -->
+            <div>
+                <label asp-for="categoryId"
+                       class="block text-sm font-medium text-gray-700 mb-1">
+                    Category
+                </label>
+
+                <select asp-for="categoryId"
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none transition"
+                        asp-items="ViewBag.categoryId">
+                </select>
+
+                <span asp-validation-for="categoryId" class="text-red-500 text-xs"></span>
+            </div>
+
+            <!-- Subcategory Name -->
+            <div>
+                <label asp-for="SubName"
+                       class="block text-sm font-medium text-gray-700 mb-1">
+                    Subcategory Name
+                </label>
+
+                <input asp-for="SubName"
+                       class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none transition" />
+
+                <span asp-validation-for="SubName" class="text-red-500 text-xs"></span>
+            </div>
+
+            <!-- Buttons -->
+            <div class="flex items-center justify-between pt-4">
+
+                <a asp-action="Index"
+                   class="text-sm text-gray-500 hover:text-indigo-600 transition">
+                    ← Back to List
+                </a>
+
+                <button type="submit"
+                        class="inline-flex items-center gap-2 bg-indigo-600 text-white px-5 py-2 rounded-lg shadow-sm hover:bg-indigo-700 transition">
+                    <i class="bi bi-save"></i>
+                    Save Changes
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>

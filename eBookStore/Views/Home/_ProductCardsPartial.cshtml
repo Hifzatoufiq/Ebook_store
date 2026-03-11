@@ -1,0 +1,75 @@
+﻿@* @model IEnumerable<eBookStore.Models.product>
+
+<div class="row g-4">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-6 col-xl-4">
+            <div class="product-card">
+                <a asp-controller="Product" asp-action="ProductDetail" asp-route-id="@item.id">
+                    <div class="product-image-container">
+                        @if (!string.IsNullOrEmpty(item.imagepath))
+                        {
+                            <img src="@Url.Content("~/uploads/" + item.imagepath)" class="product-image" alt="@item.name">
+                        }
+                        else
+                        {
+                            <span>No Image</span>
+                        }
+                    </div>
+                </a>
+                <div class="product-info">
+                    <span class="product-category">@item.category.CategoryName</span>
+                    <h3 class="product-title">@item.name</h3>
+                    <span class="product-price">@item.price</span>
+                    <a asp-controller="Product" asp-action="ProductDetail" asp-route-id="@item.id" class="btn btn-lumina btn-sm w-100 mt-3">View Product</a>
+                </div>
+            </div>
+        </div>
+    }
+</div> *@
+
+
+
+@model IEnumerable<eBookStore.Models.product>
+
+@if (Model != null && Model.Any())
+{
+    <div class="row g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-6 col-xl-4">
+                <div class="product-card">
+                    <a asp-controller="Product" asp-action="ProductDetail" asp-route-id="@item.id">
+                        <div class="product-image-container">
+                            @if (!string.IsNullOrEmpty(item.imagepath))
+                            {
+                                <img src="@Url.Content("~/uploads/" + item.imagepath)" class="product-image" alt="@item.name">
+                            }
+                            else
+                            {
+                                <span>No Image</span>
+
+                                
+                            }
+                        </div>
+                    </a>
+                    <div class="product-info">
+                        <span class="product-category">@item.subCategory.SubName</span>
+                        <span class="product-category">@item.category.CategoryName</span>
+                        <h3 class="product-title">@item.name</h3>
+                        <span class="product-price">@item.price</span>
+                        <a asp-controller="Product" asp-action="ProductDetail" asp-route-id="@item.id" class="btn btn-lumina btn-sm w-100 mt-3">View Product</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="alert alert-warning text-center mt-4">
+        No products found matching your filters.
+    </div>
+}
+
+

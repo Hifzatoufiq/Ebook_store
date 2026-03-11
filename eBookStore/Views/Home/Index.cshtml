@@ -1,0 +1,155 @@
+﻿@model IEnumerable<eBookStore.Models.product>
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<!-- Main Content Area -->
+<main>
+    <!-- Home Page Content -->
+    <section id="home" class="p-0">
+        <!-- Hero -->
+        <div class="hero-section">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 hero-content">
+                        <span class="section-subtitle">Since 2010</span>
+                        <h1 class="hero-title">The Art of <br><em>Analog</em> Living.</h1>
+                        <p class="lead mb-5 text-muted">Curating tools for the thoughtful mind. From hand-bound journals to precision writing instruments, we celebrate the tactile beauty of ink on paper.</p>
+                        <div class="d-flex gap-4">
+                            <a asp-controller="Home" asp-action="Collection" class="btn btn-lumina">Explore Collection</a>
+                            <a asp-controller="Home" asp-action="AboutUs" class="btn btn-outline-lumina">Our Philosophy</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 mt-5 mt-lg-0">
+                        <div class="hero-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1516962215378-7fa2e137ae93?auto=format&fit=crop&w=1000&q=80" alt="Premium Stationery" class="hero-image-main" referrerPolicy="no-referrer">
+                            <div class="hero-badge">
+                                "A journal is a sanctuary for the soul."
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Featured Products Preview -->
+        <div class="py-5">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">Curated</span>
+                    <h2 class="section-title">Featured Essentials</h2>
+                </div>
+
+                <div class="row g-4">
+
+                    @foreach (var item in Model)
+                    {
+                        <div class="col-md-3">
+                            <div class="product-card">
+                                <a asp-controller="product" asp-route-id="@item.id" asp-action="ProductDetail">
+                                <div class="product-image-container">
+                                    @if (!string.IsNullOrEmpty(item.imagepath))
+                                    {
+                                        <img src="@Url.Content("~/uploads/" + item.imagepath)" class="product-image" alt="@item.name" referrerPolicy="no-referrer">
+                                    }
+                                    else
+                                    {
+                                    <span>No Image</span>
+                                    }
+                                </div>
+                                </a>
+                                <div class="product-info">
+                                    <span class="product-category">@item.subCategory.SubName</span>
+                                    <span class="product-category">@item.category.CategoryName</span>
+                                    <h3 class="product-title">
+                                        @item.name
+                                    </h3>
+                                    <span class="product-price">Rs. @item.price</span>
+                                    <a asp-controller="product" asp-route-id="@item.id" asp-action="ProductDetail" class="btn btn-lumina py-2 px-4">Veiw Product</a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+                <div class="text-center mt-5">
+                    <a asp-controller="Home" asp-action="Collection" class="btn btn-outline-lumina">View Full Collection</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- About Preview -->
+        <div class="bg-white py-5">
+            <div class="container py-5">
+                <div class="about-grid">
+                    <div class="about-image-stack">
+                        <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=800&q=80" class="about-img-1" alt="Library" referrerPolicy="no-referrer">
+                        <img src="https://images.unsplash.com/photo-1516962215378-7fa2e137ae93?auto=format&fit=crop&w=600&q=80" class="about-img-2" alt="Writing" referrerPolicy="no-referrer">
+                    </div>
+                    <div>
+                        <span class="section-subtitle">Our Heritage</span>
+                        <h2 class="section-title mb-4">Crafting Stories <br>Through Ink.</h2>
+                        <p class="mb-4">Shardha was born from a simple desire: to preserve the intimacy of handwriting. In an era of digital noise, we provide the silence and texture required for deep thought.</p>
+                        <a href="about.html" class="btn btn-lumina">Read Our Story</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ Preview -->
+        <div class="py-5">
+            <div class="container py-5">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8 text-center">
+                        <span class="section-subtitle">Assistance</span>
+                        <h2 class="section-title mb-5">Common Inquiries</h2>
+                        <div class="accordion accordion-flush text-start" id="homeFaq">
+                            <div class="accordion-item bg-transparent border-bottom py-3">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button bg-transparent collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#hfaq1">
+                                        Do you offer bespoke embossing?
+                                    </button>
+                                </h2>
+                                <div id="hfaq1" class="accordion-collapse collapse" data-bs-parent="#homeFaq">
+                                    <div class="accordion-body opacity-75">
+                                        Yes, we offer custom gold-leaf and blind embossing for all our leather-bound journals and planners.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item bg-transparent border-bottom py-3">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button bg-transparent collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#hfaq2">
+                                        Where are your papers sourced?
+                                    </button>
+                                </h2>
+                                <div id="hfaq2" class="accordion-collapse collapse" data-bs-parent="#homeFaq">
+                                    <div class="accordion-body opacity-75">
+                                        We partner with traditional mills in Italy and Japan that use sustainable practices and acid-free techniques.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="faqs.html" class="btn btn-outline-lumina mt-5">Visit Help Center</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Preview -->
+        <div class="bg-white py-5">
+            <div class="container py-5">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <span class="section-subtitle">Visit Us</span>
+                        <h2 class="section-title mb-4">Our Studio in <br>Firenze.</h2>
+                        <p class="mb-4">Experience the collection in person. Our studio is open for private consultations and browsing.</p>
+                        <a href="contact.html" class="btn btn-lumina">Get Directions</a>
+                    </div>
+                    <div class="col-lg-6">
+                        <img src="https://images.unsplash.com/photo-1491841573634-28140fc7ced7?auto=format&fit=crop&w=800&q=80" class="img-fluid" alt="Studio" referrerPolicy="no-referrer">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+

@@ -1,0 +1,176 @@
+﻿@* @model IEnumerable<eBookStore.Models.product>
+
+@{
+    ViewData["Title"] = "List";
+    Layout = "~/Views/Shared/_dashboard.cshtml";
+}
+
+<h1>List</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.description)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.price)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.imagepath)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.quantity)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.productCode)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.category)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.manufacturer)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.subCategory)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.description)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.price)
+            </td>
+             <td>
+                <img src="~/uploads/@item.imagepath" alt="@item.name" width="80" height="80" />
+            <td>
+            <td>
+                @Html.DisplayFor(modelItem => item.quantity)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.productCode)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.category.Id)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.manufacturer.id)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.subCategory.Id)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.id">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.id">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table> *@
+
+
+
+
+@model IEnumerable<eBookStore.Models.product>
+
+@{
+    ViewData["Title"] = "Product List";
+    Layout = "~/Views/Shared/_dashboard.cshtml";
+}
+
+<div class="space-y-6">
+
+    <!-- Page Header -->
+    <div class="flex items-center justify-between">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-800">Product List</h1>
+            <p class="text-sm text-gray-500">Manage all products in your store.</p>
+        </div>
+
+        <a asp-action="Create"
+           class="inline-flex items-center gap-2 bg-indigo-600 text-white px-4 py-2 rounded-lg shadow-sm hover:bg-indigo-700 transition">
+            <i class="bi bi-plus-circle"></i>
+            Add New Product
+        </a>
+    </div>
+
+    <!-- Table Card -->
+    <div class="bg-white rounded-xl shadow-sm p-6 overflow-x-auto">
+
+        <table class="min-w-full text-sm text-left text-gray-600">
+            <thead class="bg-gray-50 text-xs uppercase text-gray-500">
+                <tr>
+                    <th class="px-6 py-4">Name</th>
+                    <th class="px-6 py-4">Description</th>
+                    <th class="px-6 py-4">Price</th>
+                    <th class="px-6 py-4">Image</th>
+                    <th class="px-6 py-4">Quantity</th>
+                    <th class="px-6 py-4">Product Code</th>
+                    <th class="px-6 py-4">Category</th>
+                    <th class="px-6 py-4">Manufacturer</th>
+                    <th class="px-6 py-4">Subcategory</th>
+                    <th class="px-6 py-4 text-right">Actions</th>
+                </tr>
+            </thead>
+
+            <tbody class="divide-y divide-gray-100">
+                @foreach (var item in Model)
+                {
+                    <tr class="hover:bg-gray-50 transition">
+                        <td class="px-6 py-4 font-medium text-gray-800">@item.name</td>
+                        <td class="px-6 py-4 text-gray-600 max-w-xs truncate">
+                            @item.description
+                        </td>
+                        <td class="px-6 py-4 text-gray-800 font-semibold">$@item.price</td>
+                        <td class="px-6 py-4">
+                            <img src="~/uploads/@item.imagepath"
+                                 alt="@item.name"
+                                 class="w-20 h-20 object-cover rounded-lg shadow-sm" />
+                        </td>
+                        <td class="px-6 py-4">
+                            <span class="px-3 py-1 text-sm font-medium rounded-full
+                                             @((item.quantity > 10) ? "bg-green-100 text-green-700" : "bg-yellow-100 text-yellow-700")">
+                                @item.quantity
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 text-gray-800 font-medium">@item.productCode</td>
+                        <td class="px-6 py-4">@item.category?.CategoryName</td>
+                        <td class="px-6 py-4">@item.manufacturer?.name</td>
+                        <td class="px-6 py-4">@item.subCategory?.SubName</td>
+                        <td class="px-6 py-4 text-right space-x-2">
+                            <a asp-action="Edit" asp-route-id="@item.id"
+                               class="inline-flex items-center gap-1 px-3 py-1.5 text-xs rounded-lg bg-yellow-100 text-yellow-700 hover:bg-yellow-200 transition">
+                                <i class="bi bi-pencil-square"></i> Edit
+                            </a>
+                            <a asp-action="Details" asp-route-id="@item.id"
+                               class="inline-flex items-center gap-1 px-3 py-1.5 text-xs rounded-lg bg-blue-100 text-blue-700 hover:bg-blue-200 transition">
+                                <i class="bi bi-eye"></i> Details
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@item.id"
+                               class="inline-flex items-center gap-1 px-3 py-1.5 text-xs rounded-lg bg-red-100 text-red-600 hover:bg-red-200 transition">
+                                <i class="bi bi-trash"></i> Delete
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+    </div>
+
+</div>

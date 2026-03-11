@@ -1,0 +1,439 @@
+﻿@* @model IEnumerable<eBookStore.Models.Order>
+
+@{
+    ViewData["Title"] = "MyOrders";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>MyOrders</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.UserId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CustomerName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Email)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Phone)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Address)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Distance)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DeliveryCharges)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TotalAmount)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PaymentType)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.OrderStatus)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.OrderDate)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.UserId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CustomerName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Email)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Phone)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Address)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Distance)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DeliveryCharges)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TotalAmount)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PaymentType)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.OrderStatus)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.OrderDate)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+<main class="flex-grow-1 pt-5 mt-5">
+    <div class="container py-5">
+        <div class="row mb-5 align-items-end">
+            <div class="col-md-8">
+                <h1 class="serif display-5 mb-3">Your Purchases</h1>
+                <p class="text-muted mb-0">View and track your recent orders.</p>
+            </div>
+            <div class="col-md-4 text-md-end mt-4 mt-md-0">
+                <select class="form-select form-select-sm rounded-0 border-dark-subtle d-inline-block w-auto py-2 px-3" aria-label="Filter orders">
+                    <option selected>All Orders</option>
+                    <option value="1">Last 30 Days</option>
+                    <option value="2">Past 6 Months</option>
+                    <option value="3">2023</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="row g-5">
+            <!-- Order Card 1 -->
+            <div class="col-12">
+                <div class="card rounded-0 border-dark-subtle">
+                    <div class="card-header bg-light border-dark-subtle p-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                        <div class="d-flex flex-wrap gap-4 gap-md-5">
+                            <div>
+                                <span class="d-block small text-uppercase letter-spacing-1 text-muted fw-bold mb-1">Order Placed</span>
+                                <span class="fw-medium">Oct 12, 2024</span>
+                            </div>
+                            <div>
+                                <span class="d-block small text-uppercase letter-spacing-1 text-muted fw-bold mb-1">Total</span>
+                                <span class="fw-medium serif" style="color: var(--copper);">$93.00</span>
+                            </div>
+                            <div>
+                                <span class="d-block small text-uppercase letter-spacing-1 text-muted fw-bold mb-1">Payment</span>
+                                <span class="fw-medium">Online</span>
+                            </div>
+                        </div>
+                        <div class="text-md-end">
+                            <span class="d-block small text-uppercase letter-spacing-1 text-muted fw-bold mb-1">Order ID</span>
+                            <span class="fw-medium">#SHR-0921</span>
+                        </div>
+                    </div>
+                    <div class="card-body p-4 p-md-5">
+                        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-4">
+                            <div class="d-flex align-items-center gap-4">
+                                <div class="position-relative flex-shrink-0">
+                                    <img src="https://images.unsplash.com/photo-1531346878377-a5be20888e57?auto=format&fit=crop&w=150&q=80" alt="Journal" class="img-fluid border border-dark-subtle" style="width: 80px; height: 100px; object-fit: cover;" referrerPolicy="no-referrer">
+                                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-dark border border-light">2</span>
+                                </div>
+                                <div>
+                                    <h5 class="serif mb-2 fs-4">Midnight Linen Journal <span class="text-muted fs-6 font-sans fw-normal">& 1 other item</span></h5>
+                                    <div class="mb-2">
+                                        <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 px-3 py-2 rounded-pill fw-normal">Delivered on Oct 15</span>
+                                    </div>
+                                    <p class="small text-muted mb-0">Your package has been delivered to the front desk.</p>
+                                </div>
+                            </div>
+                            <div class="d-flex flex-column gap-2 w-100" style="max-width: 220px;">
+                                <button class="btn btn-lumina w-100 py-2 small letter-spacing-1 text-uppercase fw-bold">Track Order</button>
+                                <button class="btn btn-outline-dark w-100 py-2 small letter-spacing-1 text-uppercase fw-bold">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order Card 2 -->
+            <div class="col-12">
+                <div class="card rounded-0 border-dark-subtle">
+                    <div class="card-header bg-light border-dark-subtle p-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                        <div class="d-flex flex-wrap gap-4 gap-md-5">
+                            <div>
+                                <span class="d-block small text-uppercase letter-spacing-1 text-muted fw-bold mb-1">Order Placed</span>
+                                <span class="fw-medium">Sep 28, 2024</span>
+                            </div>
+                            <div>
+                                <span class="d-block small text-uppercase letter-spacing-1 text-muted fw-bold mb-1">Total</span>
+                                <span class="fw-medium serif" style="color: var(--copper);">$145.00</span>
+                            </div>
+                            <div>
+                                <span class="d-block small text-uppercase letter-spacing-1 text-muted fw-bold mb-1">Payment</span>
+                                <span class="fw-medium">Cash on Delivery</span>
+                            </div>
+                        </div>
+                        <div class="text-md-end">
+                            <span class="d-block small text-uppercase letter-spacing-1 text-muted fw-bold mb-1">Order ID</span>
+                            <span class="fw-medium">#SHR-0854</span>
+                        </div>
+                    </div>
+                    <div class="card-body p-4 p-md-5">
+                        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-4">
+                            <div class="d-flex align-items-center gap-4">
+                                <div class="position-relative flex-shrink-0">
+                                    <img src="https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?auto=format&fit=crop&w=150&q=80" alt="Pen" class="img-fluid border border-dark-subtle" style="width: 80px; height: 100px; object-fit: cover;" referrerPolicy="no-referrer">
+                                </div>
+                                <div>
+                                    <h5 class="serif mb-2 fs-4">Brass Fountain Pen</h5>
+                                    <div class="mb-2">
+                                        <span class="badge bg-warning bg-opacity-10 text-warning border border-warning border-opacity-25 px-3 py-2 rounded-pill fw-normal" style="color: #b8860b !important;">Processing</span>
+                                    </div>
+                                    <p class="small text-muted mb-0">We are preparing your order for shipment.</p>
+                                </div>
+                            </div>
+                            <div class="d-flex flex-column gap-2 w-100" style="max-width: 220px;">
+                                <button class="btn btn-lumina w-100 py-2 small letter-spacing-1 text-uppercase fw-bold opacity-50" disabled>Track Order</button>
+                                <button class="btn btn-outline-dark w-100 py-2 small letter-spacing-1 text-uppercase fw-bold">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order Card 3 -->
+            <div class="col-12">
+                <div class="card rounded-0 border-dark-subtle">
+                    <div class="card-header bg-light border-dark-subtle p-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                        <div class="d-flex flex-wrap gap-4 gap-md-5">
+                            <div>
+                                <span class="d-block small text-uppercase letter-spacing-1 text-muted fw-bold mb-1">Order Placed</span>
+                                <span class="fw-medium">Aug 05, 2024</span>
+                            </div>
+                            <div>
+                                <span class="d-block small text-uppercase letter-spacing-1 text-muted fw-bold mb-1">Total</span>
+                                <span class="fw-medium serif" style="color: var(--copper);">$42.00</span>
+                            </div>
+                            <div>
+                                <span class="d-block small text-uppercase letter-spacing-1 text-muted fw-bold mb-1">Payment</span>
+                                <span class="fw-medium">Online</span>
+                            </div>
+                        </div>
+                        <div class="text-md-end">
+                            <span class="d-block small text-uppercase letter-spacing-1 text-muted fw-bold mb-1">Order ID</span>
+                            <span class="fw-medium">#SHR-0712</span>
+                        </div>
+                    </div>
+                    <div class="card-body p-4 p-md-5">
+                        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-4">
+                            <div class="d-flex align-items-center gap-4">
+                                <div class="position-relative flex-shrink-0">
+                                    <img src="https://images.unsplash.com/photo-1491841573634-28140fc7ced7?auto=format&fit=crop&w=150&q=80" alt="Planner" class="img-fluid border border-dark-subtle" style="width: 80px; height: 100px; object-fit: cover;" referrerPolicy="no-referrer">
+                                </div>
+                                <div>
+                                    <h5 class="serif mb-2 fs-4">Daily Rituals Planner</h5>
+                                    <div class="mb-2">
+                                        <span class="badge bg-info bg-opacity-10 text-info border border-info border-opacity-25 px-3 py-2 rounded-pill fw-normal" style="color: #0dcaf0 !important;">Shipped</span>
+                                    </div>
+                                    <p class="small text-muted mb-0">Your order is on the way. Expected delivery: Aug 10.</p>
+                                </div>
+                            </div>
+                            <div class="d-flex flex-column gap-2 w-100" style="max-width: 220px;">
+                                <button class="btn btn-lumina w-100 py-2 small letter-spacing-1 text-uppercase fw-bold">Track Order</button>
+                                <button class="btn btn-outline-dark w-100 py-2 small letter-spacing-1 text-uppercase fw-bold">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main> *@
+
+
+
+
+@model IEnumerable<eBookStore.Models.Order>
+
+@{
+    ViewData["Title"] = "My Orders";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<main class="flex-grow-1 pt-5 mt-5">
+    <div class="container py-5">
+        <div class="row mb-5 align-items-end">
+            <div class="col-md-8">
+                <h1 class="serif display-5 mb-3">Your Purchases</h1>
+                <p class="text-muted mb-0">View and track your recent orders.</p>
+            </div>
+            <div class="col-md-4 text-md-end mt-4 mt-md-0">
+                <select class="form-select form-select-sm rounded-0 border-dark-subtle d-inline-block w-auto py-2 px-3" aria-label="Filter orders">
+                    <option selected>All Orders</option>
+                    <option value="1">Last 30 Days</option>
+                    <option value="2">Past 6 Months</option>
+                    <option value="3">2023</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="row g-5">
+            @foreach (var order in Model)
+            {
+                <div class="col-12">
+                    <div class="card rounded-0 border-dark-subtle">
+                        <div class="card-header bg-light border-dark-subtle p-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                            <div class="d-flex flex-wrap gap-4 gap-md-5">
+                                <div>
+                                    <span class="d-block small text-uppercase letter-spacing-1 text-muted fw-bold mb-1">Order Placed</span>
+                                    <span class="fw-medium">@order.OrderDate.ToString("MMM dd, yyyy")</span>
+                                </div>
+                                <div>
+                                    <span class="d-block small text-uppercase letter-spacing-1 text-muted fw-bold mb-1">Total</span>
+                                    <span class="fw-medium serif" style="color: var(--copper);">$@order.TotalAmount</span>
+                                </div>
+                                <div>
+                                    <span class="d-block small text-uppercase letter-spacing-1 text-muted fw-bold mb-1">Payment</span>
+                                    <span class="fw-medium">@order.PaymentType</span>
+                                </div>
+                            </div>
+                            <div class="text-md-end">
+                                <span class="d-block small text-uppercase letter-spacing-1 text-muted fw-bold mb-1">Order ID</span>
+                                <span class="fw-medium">SBS-@order.Id.ToString("D3")</span>
+                            </div>
+                        </div>
+
+                        <div class="card-body p-4 p-md-5">
+                            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-4">
+                                <div class="d-flex align-items-center gap-4">
+                                    <div class="position-relative flex-shrink-0">
+                                        @* Show first product image, you can also loop for multiple *@
+                                    @*     @{var firstItem = order.OrderItems?.FirstOrDefault();}
+                                        @if (firstItem != null)
+                                        {
+                                            <img src="~/uploads/@order.OrderItems.First().Product.imagepath"
+                                                 alt="@order.OrderItems.First().Product.name"
+                                                 class="img-fluid border border-dark-subtle"
+                                                 style="width: 80px; height: 100px; object-fit: cover;"
+                                                 referrerPolicy="no-referrer">
+                                            @if (order.OrderItems.Count() > 1)
+                                            {
+                                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-dark border border-light">
+                                                    @order.OrderItems.Count()
+                                                </span>
+                                            }
+                                        }
+                                    </div>
+                                    <div>
+                                        <h5 class="serif mb-2 fs-4">
+                                            @order.OrderItems.First().Product.name
+                                            @if (order.OrderItems.Count() > 1)
+                                            {
+                                                <span class="text-muted fs-6 font-sans fw-normal">& @((order.OrderItems.Count() - 1) + " other item")</span>
+                                            }
+                                        </h5> *@
+                                        @{
+                                            var firstItem = order.OrderItems?.FirstOrDefault();
+                                        }
+                                        @if (firstItem != null)
+                                        {
+                                            <img src="~/uploads/@firstItem.Product.imagepath"
+                                                 alt="@firstItem.Product.name"
+                                                 class="img-fluid border border-dark-subtle"
+                                                 style="width: 80px; height: 100px; object-fit: cover;"
+                                                 referrerPolicy="no-referrer">
+
+                                            @if (order.OrderItems.Count() > 1)
+                                            {
+                                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-dark border border-light">
+                                                    @order.OrderItems.Count()
+                                                </span>
+                                            }
+
+                                            <h5 class="serif mb-2 fs-4">
+                                                @firstItem.Product.name
+                                                @if (order.OrderItems.Count() > 1)
+                                                {
+                                                    <span class="text-muted fs-6 font-sans fw-normal">
+                                                        & @((order.OrderItems.Count() - 1) + " other item")
+                                                    </span>
+                                                }
+                                            </h5>
+                                        }
+                                        <div class="mb-2">
+                                            <span class="badge @GetStatusBadge(order.OrderStatus) px-3 py-2 rounded-pill fw-normal">
+                                                @order.OrderStatus
+                                            </span>
+                                        </div>
+                                        <p class="small text-muted mb-0">
+                                            @GetOrderStatusText(order.OrderStatus)
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex flex-column gap-2 w-100" style="max-width: 220px;">
+
+                                    <a asp-action="Details"
+                                       asp-route-id="@order.Id"
+                                       class="btn btn-outline-dark w-100 py-2 small letter-spacing-1 text-uppercase fw-bold">
+                                        View Details
+                                    </a>
+
+                                    @if (order.OrderStatus == "Processing" || order.OrderStatus == "Pending")
+                                    {
+                                        <a asp-action="CancelOrder"
+                                           asp-route-id="@order.Id"
+                                           class="btn btn-danger w-100 py-2 small letter-spacing-1 text-uppercase fw-bold">
+                                            Cancel Order
+                                        </a>
+                                    }
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</main>
+
+@functions {
+    string GetStatusBadge(string status)
+    {
+        return status switch
+        {
+            "Delivered" => "bg-success bg-opacity-10 text-success border border-success border-opacity-25",
+            "Processing" => "bg-warning bg-opacity-10 text-warning border border-warning border-opacity-25",
+            "Shipped" => "bg-info bg-opacity-10 text-info border border-info border-opacity-25",
+            _ => "bg-secondary bg-opacity-10 text-secondary border border-secondary border-opacity-25"
+        };
+    }
+
+    string GetOrderStatusText(string status)
+    {
+        return status switch
+        {
+            "Delivered" => "Your package has been delivered to the front desk.",
+            "Processing" => "We are preparing your order for shipment.",
+            "Shipped" => "Your order is on the way. Expected delivery: a few days.",
+            _ => ""
+        };
+    }
+}

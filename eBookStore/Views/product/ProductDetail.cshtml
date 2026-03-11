@@ -1,0 +1,219 @@
+﻿@* @model eBookStore.Models.product
+
+@{
+    ViewData["Title"] = "ProductDetail";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>ProductDetail</h1>
+
+<div>
+    <h4>product</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.name)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.name)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.description)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.description)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.price)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.price)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.imagepath)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.imagepath)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.quantity)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.quantity)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.productCode)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.productCode)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.category)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.category.Id)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.manufacturer)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.manufacturer.id)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.subCategory)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.subCategory.Id)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.id">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</div> *@
+
+
+
+
+
+@model eBookStore.Models.product
+
+@{
+    ViewData["Title"] = "ProductDetail";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section class="py-5 mt-5">
+    <div class="container py-5">
+        <!-- Breadcrumbs -->
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none text-muted">Home</a></li>
+                <li class="breadcrumb-item"><a href="products.html" class="text-decoration-none text-muted">Collection</a></li>
+                <li class="breadcrumb-item active" aria-current="page">@Model.name</li>
+            </ol>
+        </nav>
+
+        <div class="row g-5">
+            <!-- Product Gallery -->
+
+            <div class="col-lg-7">
+                <div class="row g-3">
+                    <div class="col-lg-10">
+                        <div class="product-detail-image-wrapper">
+                            <img src="~/uploads/@Model.imagepath" class="img-fluid w-100" id="mainProductImage" alt="@Model.name" referrerPolicy="no-referrer">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Details -->
+            <div class="col-lg-4">
+                <div class="sticky-product-info ps-lg-4">
+
+                    <h1 class="display-4 fw-bold serif mb-2">@Model.name</h1>
+                    <div class="d-flex align-items-center gap-3 mb-2">
+                        <span class="fs-1 fw-light text-ink"><h4>Rs.</h4>@Model.price</span>
+                        <div class="vr opacity-10"></div>
+                        <span class="text-success small fw-medium d-flex align-items-center gap-1">
+                            <span class="d-inline-block bg-success rounded-circle" style="width: fit-content; height: 6px;"></span>
+                                <span @((Model.quantity > 10) ? "bg-green-100 text-green-700" : "bg-yellow-100 text-yellow-700")">
+                                    @Model.quantity in stock
+                                </span>
+                        </span>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2">
+                        <span class="badge rounded-pill bg-secondary">Category: @Model.category.CategoryName</span>
+                        <span class="badge rounded-pill bg-secondary">Subcategory: @Model.subCategory.SubName</span>
+                        <span class="badge rounded-pill bg-secondary">Manufacturer: @Model.manufacturer.name</span>
+                    </div>
+
+
+                    <div class="mb-5">
+                        <p class="text-muted lead fs-6 lh-lg">@Model.description</p>
+                    </div>
+
+
+                    <div class="md-5">
+                        @* <a asp-controller="product" asp-action="addTocart" class="btn btn-lumina py-3 px-4"> Add To Cart</a> *@
+                        <form asp-controller="product" asp-action="addTocart" method="post">
+                            <input type="hidden" name="productid" value="@Model.id" />
+                            <input type="hidden" name="quantity" value="1" />
+                            <button type="submit" class="btn btn-lumina py-3 px-4">
+                                <i class="bi bi-basket3 fs-4"></i> Add to Cart
+                            </button>
+                        </form>
+                    </div>
+
+  
+
+                    <div class="border-top pt-4">
+                        <div class="accordion accordion-flush" id="productSpecs">
+                            <div class="accordion-item bg-transparent">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button bg-transparent collapsed fw-bold px-0 text-uppercase small letter-spacing-1" type="button" data-bs-toggle="collapse" data-bs-target="#spec1">
+                                        Quality Promise
+                                    </button>
+                                </h2>
+                                <div id="spec1" class="accordion-collapse collapse" data-bs-parent="#productSpecs">
+                                    <div class="accordion-body px-0 small opacity-75">
+                                        <div class="row g-2">
+                                            We are committed to offering products of the highest quality across our entire stationery range.
+                                            Every item — from books and CDs/DVDs to pens, pencils, and desk accessories — is carefully selected and crafted to meet our standards for durability, functionality, and design.
+                                            Shop with confidence knowing that each product is made to last and enhance your everyday experience.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item bg-transparent">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button bg-transparent collapsed fw-bold px-0 text-uppercase small letter-spacing-1" type="button" data-bs-toggle="collapse" data-bs-target="#spec2">
+                                        Shipping & Returns
+                                    </button>
+                                </h2>
+                                <div id="spec2" class="accordion-collapse collapse" data-bs-parent="#productSpecs">
+                                    <div class="accordion-body px-0 small opacity-75">
+                                        Orders are processed within 24 hours. Returns are accepted within 30 days of delivery, provided the item is unused, undamaged, and in its original packaging. Please note that items cannot be returned or exchanged after 30 days. Any item that has been written on, altered, or damaged will not be eligible for return.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Related Products -->
+        <div class="mt-5 pt-5">
+            <div class="section-header">
+                <span class="section-subtitle">Complementary</span>
+                <h2 class="section-title">You May Also Like</h2>
+            </div>
+            <div class="row g-4">
+                @foreach (var item in ViewBag.RandomProducts)
+                {
+                    <div class="col-md-3">
+                        <div class="product-card">
+                            <div class="product-image-container">
+                                <img src="~/uploads/@item.imagepath" class="product-image" class="@item.name" alt="Pen" referrerPolicy="no-referrer">
+                            </div>
+                            <div class="product-info">
+                                <span class="product-category">@item.category.CategoryName</span>
+                                <h3 class="product-title">
+                                    <a asp-controller="product"
+                                       asp-action="ProductDetail"
+                                       asp-route-id="@item.id"
+                                       class="text-decoration-none text-dark">
+                                        @item.name
+                                    </a>
+                                </h3>
+                                <span class="product-price">@item.price</span>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>

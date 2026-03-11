@@ -1,0 +1,279 @@
+﻿@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Shradha General Book Stores</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/lib/bootstrap-icons/font/bootstrap-icons.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <style>
+        /* ================= Custom Professional Styles ================= */
+
+        body {
+            background-color: #f9fafb;
+        }
+
+        /* Header */
+        header {
+            transition: background-color 0.3s;
+        }
+
+            header a {
+                font-weight: 500;
+            }
+
+        /* Sidebar */
+        aside a {
+            border-left: 4px solid transparent;
+            border-radius: 0 0.75rem 0.75rem 0;
+            transition: all 0.3s;
+        }
+
+            aside a:hover {
+                background-color: #eef2ff;
+                color: #4f46e5;
+                border-left-color: #4f46e5;
+            }
+
+            aside a.active {
+                background-color: #4f46e5;
+                color: white;
+                border-left-color: #4f46e5;
+            }
+
+        /* Main content cards */
+        .card {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            margin-bottom: 1.5rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+
+        /* Footer */
+        footer {
+            background-color: #1f2937;
+            color: #d1d5db;
+        }
+
+        /* User badge */
+        .user-badge {
+            width: 36px;
+            height: 36px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9999px;
+            background-color: #4f46e5;
+            color: white;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        /* Dropdown */
+        .dropdown-menu {
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .dropdown-item:hover {
+            background-color: #f3f4f6;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100">
+
+    <!-- ================= TOP NAVBAR ================= -->
+    <header class="fixed top-0 left-0 right-0 h-16 bg-white shadow z-50 flex items-center justify-between px-6">
+
+        <!-- Left Navs -->
+        <div class="flex items-center gap-6">
+            <span class="text-xl font-bold text-indigo-600">Shradha General Book Stores</span>
+            <a href="#" class="text-gray-600 hover:text-indigo-600">Home</a>
+            <a href="#" class="text-gray-600 hover:text-indigo-600">Orders</a>
+            <a href="#" class="text-gray-600 hover:text-indigo-600">Reports</a>
+        </div>
+
+        <!-- Right Side -->
+        <div class="flex items-center gap-4">
+            @if (User.Identity != null && User.Identity.IsAuthenticated)
+            {
+                var userName = User.Identity.Name ?? "user";
+                @* var userName = !string.IsNullOrEmpty(User.Identity.Name) ? User.Identity.Name : "user";*@
+
+                var userRole = User.IsInRole("admin") ? "admin" : "user"; // Adjust based on your roles
+
+                
+                <a href="#" class="text-gray-600 hover:text-indigo-600 text-2xl">
+                    <i class="bi bi-envelope"></i>
+                </a>
+                <!-- Notification Icon -->
+                <a href="#" class="text-gray-600 hover:text-indigo-600 text-2xl">
+                    <i class="bi bi-bell"></i>
+                </a>
+
+                <!-- User Dropdown -->
+                <div class="dropdown">
+                    <a class="dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <span class="user-badge">
+                            @userName[0].ToString().ToUpper()
+                        </span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <!-- User Info -->
+                        <li class="dropdown-item text-muted">
+                            <strong>@userName</strong><br />
+                            <small class="text-secondary">@userRole</small>
+                        </li>
+                        <li><hr class="dropdown-divider" /></li>
+
+                        <!-- Links -->
+                        <li>
+                            <a class="dropdown-item" asp-controller="Profile" asp-action="Index">
+                                <i class="bi bi-person"></i> My Profile
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" asp-controller="AppSetting" asp-action="Edit">
+                                <i class="bi bi-gear"></i> Settings
+                            </a>
+                        </li>
+                        <li><hr class="dropdown-divider" /></li>
+                        <li>
+                            <a class="dropdown-item text-danger" asp-controller="Auth" asp-action="Logout">
+                                <i class="bi bi-box-arrow-right"></i> Logout
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            }
+            else
+            {
+                <a class="btn btn-outline-primary me-2" asp-controller="Auth" asp-action="Login">Login</a>
+                <a class="btn btn-primary" asp-controller="Auth" asp-action="Register">Register</a>
+            }
+        </div>
+    </header>
+
+
+
+
+        @functions {
+        public string IsActive(string controller, string action)
+        {
+            var currentController = ViewContext?.RouteData?.Values["controller"]?.ToString();
+            var currentAction = ViewContext?.RouteData?.Values["action"]?.ToString();
+
+            return (currentController == controller && currentAction == action) ? "active" : "";
+        }
+    }
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside id="sidebar" class="fixed top-16 left-0 w-64 h-[calc(100vh-4rem)] bg-white shadow-md">
+        <nav class="mt-6 flex flex-col">
+            <a class="block px-6 py-3 @IsActive("Auth", "Dashboard")"
+               asp-controller="Auth"
+               asp-action="Dashboard">
+                <i class="bi bi-columns-gap"></i> Dashboard
+            </a>
+            <a class="block px-6 py-3 @IsActive("Categ", "Index")"
+               asp-controller="Categ"
+               asp-action="Index">
+                <i class="bi bi-ui-checks-grid"></i> Category
+            </a>
+            <a class="block px-6 py-3 @IsActive("SubCate", "Index")"
+               asp-controller="SubCate"
+               asp-action="Index">
+                <i class="bi bi-collection"></i> Subcategory
+            </a>
+            <a class="block px-6 py-3 hover:bg-indigo-50 @IsActive("product", "Create")"
+                asp-controller="product"
+                asp-action="list">
+                <i class="bi bi-box-seam"></i> Product
+            </a>
+            <a class="block px-6 py-3 @IsActive("ManuFact", "Index")"
+               asp-controller="ManuFact"
+               asp-action="Index">
+                <i class="bi bi-buildings"></i> Manufacturer
+            </a>
+            <a href="#" class="block px-6 py-3 hover:bg-indigo-50"><i class="bi bi-graph-up-arrow"></i> Analytics</a>
+            <a asp-controller="Dash" asp-action="AllUser" class="block px-6 py-3 hover:bg-indigo-50 @IsActive("Dash", "AllUser")" "><i class="bi bi-people"></i> Users</a>
+            <a class="block px-6 py-3 @IsActive("AppSetting", "Edit")"
+               asp-controller="AppSetting"
+               asp-action="Edit">
+                <i class="bi bi-gear"></i> Settings
+            </a>
+            <a class="block px-6 py-3 text-danger @IsActive("Auth", "Login")"
+               asp-controller="Auth"
+               asp-action="Login">
+                <i class="bi bi-box-arrow-right"></i> Logout
+            </a>
+           
+        </nav>
+    </aside>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="pt-16 pl-64 min-h-screen">
+        <div class="p-6">
+            <!-- ================= DATE & TIME SECTION ================= -->
+            <div id="datetime-section" class="flex gap-6 justify-end items-center mb-6 pr-6">
+                <!-- Date -->
+                <div class="flex items-center gap-2 bg-white shadow rounded px-4 py-2">
+                    <i class="bi bi-calendar text-indigo-600 text-lg"></i>
+                    <span id="current-date" class="font-medium text-gray-700">Loading...</span>
+                </div>
+                <!-- Time -->
+                <div class="flex items-center gap-2 bg-white shadow rounded px-4 py-2">
+                    <i class="bi bi-clock text-indigo-600 text-lg"></i>
+                    <span id="current-time" class="font-medium text-gray-700">Loading...</span>
+                </div>
+            </div>
+            <div class="card">
+                @RenderBody()
+            </div>
+        </div>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-dark text-light py-4 mt-auto pl-64">
+        <div class="container text-center">
+            © 2026 Your Company. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- ================= SCRIPTS ================= -->
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+    <script>
+        function updateDateTime() {
+            const dateElement = document.getElementById('current-date');
+            const timeElement = document.getElementById('current-time');
+
+            const now = new Date();
+
+            // Format date: e.g., Mon, 22 Feb 2026
+            const optionsDate = { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' };
+            dateElement.textContent = now.toLocaleDateString('en-US', optionsDate);
+
+            // Format time: HH:MM:SS AM/PM
+            const optionsTime = { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true };
+            timeElement.textContent = now.toLocaleTimeString('en-US', optionsTime);
+        }
+
+        // Initial call
+        updateDateTime();
+
+        // Update every second
+        setInterval(updateDateTime, 1000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,418 @@
+﻿@* @model eBookStore.Models.productVM
+
+@{
+    ViewData["Title"] = "Create";
+    Layout = "~/Views/Shared/_dashboard.cshtml";
+}
+
+<h1>Create</h1>
+
+<h4>product</h4>
+<hr /> 
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="name" class="control-label"></label>
+                <input asp-for="name" class="form-control" />
+                <span asp-validation-for="name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="description" class="control-label"></label>
+                <input asp-for="description" class="form-control" />
+                <span asp-validation-for="description" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="price" class="control-label"></label>
+                <input asp-for="price" class="form-control" />
+                <span asp-validation-for="price" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="image" class="control-label"></label>
+                <input asp-for="image" type="file" id="photo" name="photo" accept="image/png, image/jpeg, image/jpg" class="form-control" />
+                <span asp-validation-for="image" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="quantity" class="control-label"></label>
+                <input asp-for="quantity" class="form-control" />
+                <span asp-validation-for="quantity" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="productCode" class="control-label"></label>
+                <input asp-for="productCode" class="form-control" id="productCode" readonly />
+                <span asp-validation-for="productCode" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="categoryId" class="control-label"></label>
+                <select asp-for="categoryId" class="form-control" id="categorySelect">
+                    <option value="">-- Select Category --</option>
+                    @foreach (var item in ViewBag.Categories)
+                    {
+                        <option value="@item.Id" data-code="@item.code">
+                            @item.CategoryName
+                        </option>
+                    }
+                </select>
+                
+            </div>
+            <div class="form-group">
+                <label asp-for="manufacturerId" class="control-label"></label>
+                <select asp-for="manufacturerId" class="form-control" id="manufacturerSelect">
+                    <option value="">-- Select Manufacturer --</option>
+                    @foreach (var item in ViewBag.Manufacturers)
+                    {
+                        <option value="@item.id" data-code="@item.code">
+                            @item.name
+                        </option>
+                    }
+                </select>
+            </div>
+            <div class="form-group">
+                <label asp-for="subCategoryId" class="control-label"></label>
+                <select asp-for="subCategoryId" class="form-control" asp-items="ViewBag.subCategoryId">
+                    <option value="">-- Select Subcategory --</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    <script>
+        const categorySelect = document.getElementById("categorySelect");
+        const manufacturerSelect = document.getElementById("manufacturerSelect");
+        const productCodeInput = document.getElementById("productCode");
+
+        function generateProductCode() {
+            const categoryOption = categorySelect.options[categorySelect.selectedIndex];
+            const manufacturerOption = manufacturerSelect.options[manufacturerSelect.selectedIndex];
+
+            const categoryCode = categoryOption?.getAttribute("data-code");
+            const manufacturerCode = manufacturerOption?.getAttribute("data-code");
+
+            if (categoryCode && manufacturerCode) {
+                productCodeInput.value = categoryCode + manufacturerCode;
+            } else {
+                productCodeInput.value = "";
+            }
+        }
+
+        categorySelect.addEventListener("change", generateProductCode);
+        manufacturerSelect.addEventListener("change", generateProductCode);
+    </script>
+} *@
+
+
+
+@model eBookStore.Models.productVM
+
+@{
+    ViewData["Title"] = "Create Product";
+    Layout = "~/Views/Shared/_dashboard.cshtml";
+}
+
+<div class="space-y-6 max-w-5xl">
+
+    <!-- Header -->
+    <div>
+        <h1 class="text-2xl font-bold text-gray-800">Create Product</h1>
+        <p class="text-sm text-gray-500">Add a new product to your store inventory.</p>
+    </div>
+
+    <!-- Form Card -->
+    <div class="bg-white rounded-xl shadow-sm p-8">
+
+        <form asp-action="Create" enctype="multipart/form-data" class="space-y-8">
+
+            <div asp-validation-summary="ModelOnly" class="text-red-500 text-sm"></div>
+
+            <!-- ================= Basic Info ================= -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <div>
+                    <label asp-for="name" class="block text-sm font-medium text-gray-700 mb-1"></label>
+                    <input asp-for="name" placeholder="Enter the Product Name"
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none transition" />
+                    <span asp-validation-for="name" class="text-red-500 text-xs"></span>
+                </div>
+
+                <div>
+                    <label asp-for="price" class="block text-sm font-medium text-gray-700 mb-1"></label>
+                    <input asp-for="price" type="number"
+                           id="price"
+                           name="price"
+                           step="0.01"
+                           min="0"
+                           placeholder="Enter the Price e.g: 1.00"
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none transition" />
+                    <span asp-validation-for="price" class="text-red-500 text-xs"></span>
+                </div>
+
+                <div class="md:col-span-2">
+                    <label asp-for="description" class="block text-sm font-medium text-gray-700 mb-1"></label>
+                    <textarea asp-for="description"
+                              rows="3" placeholder="Enter the Description of Product"
+                              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none transition"></textarea>
+                    <span asp-validation-for="description" class="text-red-500 text-xs"></span>
+                </div>
+
+                <div>
+                    <label asp-for="quantity" class="block text-sm font-medium text-gray-700 mb-1"></label>
+                    <input asp-for="quantity" placeholder="Enter the Quantity of Product"
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none transition" />
+                    <span asp-validation-for="quantity" class="text-red-500 text-xs"></span>
+                </div>
+
+                <!-- Product Code -->
+                <div>
+                    <label asp-for="productCode" class="block text-sm font-medium text-gray-700 mb-1"></label>
+                    <input asp-for="productCode"
+                           id="productCode"
+                           readonly
+                           class="w-full px-4 py-2 border border-indigo-300 bg-indigo-50 text-indigo-700 font-semibold rounded-lg focus:outline-none" />
+                    <span asp-validation-for="productCode" class="text-red-500 text-xs"></span>
+                </div>
+
+            </div>
+
+            @* <!-- ================= Image Upload ================= -->
+            <div>
+                <label asp-for="image" class="block text-sm font-medium text-gray-700 mb-2"></label>
+
+                <input asp-for="image"
+                       type="file"
+                       id="photo"
+                       name="photo"
+                       accept="image/png, image/jpeg, image/jpg"
+                       class="w-full border border-dashed border-gray-300 rounded-lg p-4 text-sm text-gray-600 cursor-pointer hover:border-indigo-500 transition" />
+
+                <span asp-validation-for="image" class="text-red-500 text-xs"></span>
+            </div> *@
+
+            <!-- ================= Image Upload ================= -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">
+                    Product Image
+                </label>
+
+                <div id="dropZone"
+                     class="flex flex-col items-center justify-center w-full px-6 py-10 border-2 border-dashed border-gray-300 rounded-xl cursor-pointer bg-gray-50 hover:bg-indigo-50 hover:border-indigo-400 transition">
+
+                    <i class="bi bi-cloud-arrow-up text-3xl text-indigo-500 mb-3"></i>
+
+                    <p class="text-sm text-gray-600">
+                        <span class="font-semibold text-indigo-600">Click to upload</span>
+                        or drag and drop
+                    </p>
+
+                    <p class="text-xs text-gray-400 mt-1">
+                        PNG, JPG, JPEG
+                    </p>
+
+                    <!-- Hidden File Input -->
+                    <input asp-for="image"
+                           type="file"
+                           id="photo"
+                           name="image"
+                           accept="image/png, image/jpeg, image/jpg"
+                           class="hidden" />
+
+                    <!-- Preview -->
+                    <img id="previewImage"
+                         class="hidden mt-4 w-40 h-40 object-cover rounded-lg shadow-sm" />
+
+                    <p id="fileName"
+                       class="text-xs text-gray-500 mt-2 hidden"></p>
+                </div>
+
+                <span asp-validation-for="image" class="text-red-500 text-xs"></span>
+            </div>
+
+
+            <!-- ================= Category / Manufacturer ================= -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+                <!-- Category -->
+                <div>
+                    <label asp-for="categoryId" class="block text-sm font-medium text-gray-700 mb-1"></label>
+                    <select asp-for="categoryId"
+                            id="categorySelect"
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none transition">
+                        <option >-- Select Category --</option>
+                        @foreach (var item in ViewBag.Categories)
+                        {
+                            <option value="@item.Id" data-code="@item.code">
+                                @item.CategoryName
+                            </option>
+                        }
+                    </select>
+
+                </div>
+
+                <!-- Manufacturer -->
+                <div>
+                    <label asp-for="manufacturerId" class="block text-sm font-medium text-gray-700 mb-1"></label>
+                    <select asp-for="manufacturerId"
+                            id="manufacturerSelect"
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none transition">
+                        <option value="" >-- Select Manufacturer --</option>
+                        @foreach (var item in ViewBag.Manufacturers)
+                        {
+                            <option value="@item.id" data-code="@item.code">
+                                @item.name
+                            </option>
+                        }
+                    </select>
+                </div>
+
+                <!-- Subcategory -->
+                @* <div>
+                    <label asp-for="subCategoryId" class="block text-sm font-medium text-gray-700 mb-1"></label>
+                    <select asp-for="subCategoryId"
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none transition"
+                            asp-items="ViewBag.subCategoryId">
+                        <option value="" >-- Select Subcategory --</option>
+                    </select>
+                
+                </div> *@
+                <div>
+                    <label asp-for="subCategoryId" class="block text-sm font-medium text-gray-700 mb-1"></label>
+                    <select asp-for="subCategoryId"
+                            id="subCategorySelect"
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none transition">
+                        <option value="">-- Select Subcategory --</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <!-- ================= Buttons ================= -->
+            <div class="flex items-center justify-between pt-6">
+
+                <a asp-action="List"
+                   class="text-sm text-gray-500 hover:text-indigo-600 transition">
+                    ← Back to List
+                </a>
+
+                <button type="submit"
+                        class="inline-flex items-center gap-2 bg-indigo-600 text-white px-6 py-2 rounded-lg shadow-sm hover:bg-indigo-700 transition">
+                    <i class="bi bi-plus-circle"></i>
+                    Create Product
+                </button>
+
+            </div>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const categorySelect = document.getElementById("categorySelect");
+        const manufacturerSelect = document.getElementById("manufacturerSelect");
+        const productCodeInput = document.getElementById("productCode");
+
+        function generateProductCode() {
+            const categoryOption = categorySelect.options[categorySelect.selectedIndex];
+            const manufacturerOption = manufacturerSelect.options[manufacturerSelect.selectedIndex];
+
+            const categoryCode = categoryOption?.getAttribute("data-code");
+            const manufacturerCode = manufacturerOption?.getAttribute("data-code");
+
+            if (categoryCode && manufacturerCode) {
+                productCodeInput.value = categoryCode + manufacturerCode;
+            } else {
+                productCodeInput.value = "";
+            }
+        }
+
+        categorySelect.addEventListener("change", generateProductCode);
+        manufacturerSelect.addEventListener("change", generateProductCode);
+
+
+        const dropZone = document.getElementById("dropZone");
+        const fileInput = document.getElementById("photo");
+        const previewImage = document.getElementById("previewImage");
+        const fileName = document.getElementById("fileName");
+
+        // Click to open file dialog
+        dropZone.addEventListener("click", () => fileInput.click());
+
+        // When file selected
+        fileInput.addEventListener("change", function () {
+            handleFile(this.files[0]);
+        });
+
+        // Drag over effect
+        dropZone.addEventListener("dragover", function (e) {
+            e.preventDefault();
+            dropZone.classList.add("border-indigo-500", "bg-indigo-50");
+        });
+
+        dropZone.addEventListener("dragleave", function () {
+            dropZone.classList.remove("border-indigo-500", "bg-indigo-50");
+        });
+
+        // Drop file
+        dropZone.addEventListener("drop", function (e) {
+            e.preventDefault();
+            dropZone.classList.remove("border-indigo-500", "bg-indigo-50");
+
+            const file = e.dataTransfer.files[0];
+            fileInput.files = e.dataTransfer.files;
+            handleFile(file);
+        });
+
+        function handleFile(file) {
+            if (!file) return;
+
+            const reader = new FileReader();
+
+            reader.onload = function (e) {
+                previewImage.src = e.target.result;
+                previewImage.classList.remove("hidden");
+                fileName.textContent = file.name;
+                fileName.classList.remove("hidden");
+            };
+
+            reader.readAsDataURL(file);
+        }
+
+
+                    const categorySelects = document.getElementById("categorySelect");
+        const subCategorySelect = document.getElementById("subCategorySelect");
+
+        categorySelects.addEventListener("change", function() {
+            const categoryId = this.value; // get selected category ID
+
+            // Clear previous subcategories
+            subCategorySelect.innerHTML = '<option value="">-- Select Subcategory --</option>';
+
+            if(categoryId) {
+                fetch(`/SubCate/GetSubCategories?categoryId=${categoryId}`)
+                    .then(res => {
+                        if(!res.ok) throw new Error(`HTTP ${res.status}`); // handle 404
+                        return res.json();
+                    })
+                    .then(data => {
+                        console.log("Subcategories:", data); // debug
+                        data.forEach(sc => {
+                            const option = document.createElement("option");
+                            option.value = sc.id;
+                            option.text = sc.subName;
+                            subCategorySelect.appendChild(option);
+                        });
+                    })
+                    .catch(err => console.error("Fetch error:", err));
+            }
+        });
+    </script>
+}

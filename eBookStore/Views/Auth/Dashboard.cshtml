@@ -1,0 +1,350 @@
+﻿@* @{
+    ViewData["Title"] = "Dashboard";
+    Layout = "~/Views/Shared/_dashboard.cshtml";
+}
+
+<div class="space-y-8">
+
+    <!-- Page Header -->
+    <div class="flex items-center justify-between">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-800">Dashboard</h1>
+            <p class="text-sm text-gray-500">Welcome back! Here’s what’s happening today.</p>
+        </div>
+    </div>
+
+    <!-- ================= Stats Cards ================= -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- Users -->
+        <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition">
+            <div class="flex justify-between items-center">
+                <div>
+                    <p class="text-sm text-gray-500">Total Users</p>
+                    <h2 class="text-3xl font-bold text-gray-800 mt-1">1,245</h2>
+                </div>
+                <div class="bg-indigo-100 text-indigo-600 p-3 rounded-full">
+                    <i class="bi bi-people text-xl"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Revenue -->
+        <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition">
+            <div class="flex justify-between items-center">
+                <div>
+                    <p class="text-sm text-gray-500">Revenue</p>
+                    <h2 class="text-3xl font-bold text-gray-800 mt-1">$8,420</h2>
+                </div>
+                <div class="bg-green-100 text-green-600 p-3 rounded-full">
+                    <i class="bi bi-currency-dollar text-xl"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Orders -->
+        <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition">
+            <div class="flex justify-between items-center">
+                <div>
+                    <p class="text-sm text-gray-500">Orders</p>
+                    <h2 class="text-3xl font-bold text-gray-800 mt-1">320</h2>
+                </div>
+                <div class="bg-yellow-100 text-yellow-600 p-3 rounded-full">
+                    <i class="bi bi-bag text-xl"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Growth -->
+        <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition">
+            <div class="flex justify-between items-center">
+                <div>
+                    <p class="text-sm text-gray-500">Growth</p>
+                    <h2 class="text-3xl font-bold text-green-600 mt-1">+12%</h2>
+                </div>
+                <div class="bg-purple-100 text-purple-600 p-3 rounded-full">
+                    <i class="bi bi-graph-up text-xl"></i>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ================= Recent Users Table ================= -->
+    <div class="bg-white rounded-xl shadow-sm p-6">
+
+        <div class="flex justify-between items-center mb-4">
+            <h2 class="text-lg font-semibold text-gray-800">Recent Users</h2>
+            <button class="text-sm text-indigo-600 hover:underline">
+                View All
+            </button>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="min-w-full text-sm text-left text-gray-600">
+                <thead class="bg-gray-50 text-xs uppercase text-gray-500">
+                    <tr>
+                        <th class="px-4 py-3">Name</th>
+                        <th class="px-4 py-3">Email</th>
+                        <th class="px-4 py-3">Status</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100">
+                    <tr class="hover:bg-gray-50 transition">
+                        <td class="px-4 py-3 font-medium text-gray-800">Ali Khan</td>
+                        <td class="px-4 py-3">ali@email.com</td>
+                        <td class="px-4 py-3">
+                            <span class="px-3 py-1 text-xs rounded-full bg-green-100 text-green-600">
+                                Active
+                            </span>
+                        </td>
+                    </tr>
+                    <tr class="hover:bg-gray-50 transition">
+                        <td class="px-4 py-3 font-medium text-gray-800">Sara Ahmed</td>
+                        <td class="px-4 py-3">sara@email.com</td>
+                        <td class="px-4 py-3">
+                            <span class="px-3 py-1 text-xs rounded-full bg-yellow-100 text-yellow-600">
+                                Pending
+                            </span>
+                        </td>
+                    </tr>
+                    <tr class="hover:bg-gray-50 transition">
+                        <td class="px-4 py-3 font-medium text-gray-800">Usman Noor</td>
+                        <td class="px-4 py-3">usman@email.com</td>
+                        <td class="px-4 py-3">
+                            <span class="px-3 py-1 text-xs rounded-full bg-red-100 text-red-600">
+                                Blocked
+                            </span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div> *@
+
+
+
+
+
+
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "~/Views/Shared/_dashboard.cshtml";
+}
+
+<div class="space-y-8">
+
+    <!-- ================= Page Header ================= -->
+    <div class="flex items-center justify-between">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-800">Dashboard</h1>
+            <p class="text-sm text-gray-500">Welcome back! Here’s what’s happening today.</p>
+        </div>
+        <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg shadow hover:bg-indigo-700 transition">
+            Generate Report
+        </button>
+    </div>
+
+    <!-- ================= KPI Cards ================= -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Users -->
+        <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition flex justify-between items-center">
+            <div>
+                <p class="text-sm text-gray-500">Total Users</p>
+                <h2 class="text-3xl font-bold text-gray-800 mt-1">@ViewBag.TotalUsers</h2>
+            </div>
+            <div class="bg-indigo-100 text-indigo-600 p-3 rounded-full">
+                <i class="bi bi-people text-xl"></i>
+            </div>
+        </div>
+
+        <!-- Revenue -->
+        <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition flex justify-between items-center">
+            <div>
+                <p class="text-sm text-gray-500">Revenue</p>
+                <h2 class="text-3xl font-bold text-gray-800 mt-1">$8,420</h2>
+            </div>
+            <div class="bg-green-100 text-green-600 p-3 rounded-full">
+                <i class="bi bi-currency-dollar text-xl"></i>
+            </div>
+        </div>
+
+        <!-- Orders -->
+        <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition flex justify-between items-center">
+            <div>
+                <p class="text-sm text-gray-500">Orders</p>
+                <h2 class="text-3xl font-bold text-gray-800 mt-1">320</h2>
+            </div>
+            <div class="bg-yellow-100 text-yellow-600 p-3 rounded-full">
+                <i class="bi bi-bag text-xl"></i>
+            </div>
+        </div>
+
+        <!-- Growth -->
+        <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition flex justify-between items-center">
+            <div>
+                <p class="text-sm text-gray-500">Growth</p>
+                <h2 class="text-3xl font-bold text-green-600 mt-1">+12%</h2>
+            </div>
+            <div class="bg-purple-100 text-purple-600 p-3 rounded-full">
+                <i class="bi bi-graph-up text-xl"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= Top Products & Recent Orders ================= -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <!-- Top Products -->
+        <div class="bg-white rounded-xl shadow-sm p-6">
+            <h2 class="text-lg font-semibold text-gray-800 mb-4">Top Products</h2>
+            <ul class="space-y-3">
+                <li class="flex justify-between items-center">
+                    <span>Book A</span>
+                    <span class="text-gray-500">120 sold</span>
+                </li>
+                <li class="flex justify-between items-center">
+                    <span>Book B</span>
+                    <span class="text-gray-500">95 sold</span>
+                </li>
+                <li class="flex justify-between items-center">
+                    <span>Book C</span>
+                    <span class="text-gray-500">88 sold</span>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Recent Orders -->
+        <div class="bg-white rounded-xl shadow-sm p-6">
+            <h2 class="text-lg font-semibold text-gray-800 mb-4">Recent Orders</h2>
+            <div class="overflow-x-auto">
+                <table class="min-w-full text-sm text-left text-gray-600">
+                    <thead class="bg-gray-50 text-xs uppercase text-gray-500">
+                        <tr>
+                            <th class="px-4 py-3">Order #</th>
+                            <th class="px-4 py-3">Customer</th>
+                            <th class="px-4 py-3">Status</th>
+                            <th class="px-4 py-3">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100">
+                        <tr class="hover:bg-gray-50 transition">
+                            <td class="px-4 py-3 font-medium text-gray-800">00123</td>
+                            <td class="px-4 py-3">Ali Khan</td>
+                            <td class="px-4 py-3">
+                                <span class="px-3 py-1 text-xs rounded-full bg-green-100 text-green-600">
+                                    Completed
+                                </span>
+                            </td>
+                            <td class="px-4 py-3">$120</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition">
+                            <td class="px-4 py-3 font-medium text-gray-800">00124</td>
+                            <td class="px-4 py-3">Sara Ahmed</td>
+                            <td class="px-4 py-3">
+                                <span class="px-3 py-1 text-xs rounded-full bg-yellow-100 text-yellow-600">
+                                    Pending
+                                </span>
+                            </td>
+                            <td class="px-4 py-3">$85</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition">
+                            <td class="px-4 py-3 font-medium text-gray-800">00125</td>
+                            <td class="px-4 py-3">Usman Noor</td>
+                            <td class="px-4 py-3">
+                                <span class="px-3 py-1 text-xs rounded-full bg-red-100 text-red-600">
+                                    Cancelled
+                                </span>
+                            </td>
+                            <td class="px-4 py-3">$0</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ================= Recent Users Table ================= -->
+    <div class="bg-white rounded-xl shadow-sm p-6">
+        <div class="flex justify-between items-center mb-4">
+            <h2 class="text-lg font-semibold text-gray-800">Recent Users</h2>
+            <button class="text-sm text-indigo-600 hover:underline">
+                View All
+            </button>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="min-w-full text-sm text-left text-gray-600">
+                <thead class="bg-gray-50 text-xs uppercase text-gray-500">
+                    <tr>
+                        <th class="px-4 py-3">Name</th>
+                        <th class="px-4 py-3">Email</th>
+                        <th class="px-4 py-3">Contact</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100">
+                    @foreach (var user in ViewBag.RecentUsers)
+                    {
+                        <tr class="hover:bg-gray-50 transition">
+                            <td class="px-4 py-3 font-medium text-gray-800">@user.Name</td>
+                            <td class="px-4 py-3">@user.Email</td>
+                            <td class="px-4 py-3">
+                                @user.Phone
+                            </td>
+                        </tr>
+                     }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ================= Notifications & Tasks ================= -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <!-- Notifications -->
+        <div class="bg-white rounded-xl shadow-sm p-6">
+            <h2 class="text-lg font-semibold text-gray-800 mb-4">Notifications</h2>
+            <ul class="space-y-3">
+                <li class="flex items-start gap-3">
+                    <i class="bi bi-bell text-indigo-600 mt-1"></i>
+                    <div>
+                        <p class="text-gray-800 font-medium">New order received</p>
+                        <p class="text-sm text-gray-500">Order #00126 from Sara Ahmed.</p>
+                    </div>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="bi bi-bell text-indigo-600 mt-1"></i>
+                    <div>
+                        <p class="text-gray-800 font-medium">Low stock alert</p>
+                        <p class="text-sm text-gray-500">Book B stock below 10 units.</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Tasks / To-Do -->
+        <div class="bg-white rounded-xl shadow-sm p-6">
+            <h2 class="text-lg font-semibold text-gray-800 mb-4">Tasks</h2>
+            <ul class="space-y-3">
+                <li class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-800">Update product catalog</p>
+                        <p class="text-xs text-gray-500">Due: Feb 25, 2026</p>
+                    </div>
+                    <input type="checkbox" class="form-checkbox h-5 w-5 text-indigo-600">
+                </li>
+                <li class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-800">Review new users</p>
+                        <p class="text-xs text-gray-500">Due: Feb 26, 2026</p>
+                    </div>
+                    <input type="checkbox" class="form-checkbox h-5 w-5 text-indigo-600">
+                </li>
+            </ul>
+        </div>
+
+    </div>
+
+</div>

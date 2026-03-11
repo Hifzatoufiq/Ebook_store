@@ -1,0 +1,194 @@
+﻿@model IEnumerable<eBookStore.Models.product>
+@{
+    ViewData["Title"] = "Collection";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<main>
+    <section class="py-5 mt-5">
+        <div class="container py-5">
+            <div class="d-flex justify-content-between align-items-end mb-5">
+                <div class="section-header mb-0">
+                    <span class="section-subtitle">Full Catalog</span>
+                    <h2 class="section-title mb-0">The Complete Collection</h2>
+                </div>
+                <button class="btn btn-outline-dark d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#filterOffcanvas">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="me-2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" /></svg>
+                    Filters
+                </button>
+            </div>
+
+            <div class="row g-5">
+                <!-- Desktop Filter Sidebar -->
+                <div class="col-lg-3 d-none d-lg-block">
+                    <div class="filter-sidebar pe-4 sticky-top" style="top: 100px; z-index: 1;">
+                        <!-- Category Filter -->
+                        <div class="filter-group mb-4">
+                            <h6 class="text-uppercase letter-spacing-1 fw-bold mb-3 small">Category</h6>
+                            @foreach (var cat in ViewBag.Categories) //error at here
+                            {
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input filter-checkbox" type="checkbox" value="@cat.Id" data-type="category" id="cat@cat.Id">
+                                    <label class="form-check-label text-muted" for="cat@cat.Id">@cat.CategoryName</label>
+                                </div>
+                            }
+                        </div>
+
+                        <!-- Subcategory Filter -->
+                        <div class="filter-group mb-4">
+                            <h6 class="text-uppercase letter-spacing-1 fw-bold mb-3 small">Subcategory</h6>
+                            @foreach (var sub in ViewBag.SubCategories)
+                            {
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input filter-checkbox" type="checkbox" value="@sub.Id" data-type="subcategory" id="sub@sub.Id">
+                                    <label class="form-check-label text-muted" for="sub@sub.Id">@sub.SubName</label>
+                                </div>
+                            }
+                        </div>
+
+                        <!-- Manufacturer Filter -->
+                        <div class="filter-group mb-4">
+                            <h6 class="text-uppercase letter-spacing-1 fw-bold mb-3 small">Manufacturer</h6>
+                            @foreach (var mfg in ViewBag.Manufacturers)
+                            {
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input filter-checkbox" type="checkbox" value="@mfg.id" data-type="manufacturer" id="mfg@mfg.id">
+                                    <label class="form-check-label text-muted" for="mfg@mfg.id">@mfg.name</label>
+                                </div>
+                            }
+                        </div>
+
+                        <!-- Price Filter -->
+                        <div class="filter-group mb-4">
+                            <h6 class="text-uppercase letter-spacing-1 fw-bold mb-3 small">Price Range</h6>
+                            <div class="d-flex align-items-center gap-2">
+                                <input type="number" class="form-control form-control-sm rounded-0 filter-price" placeholder="Min" id="minPrice">
+                                <span class="text-muted">-</span>
+                                <input type="number" class="form-control form-control-sm rounded-0 filter-price" placeholder="Max" id="maxPrice">
+                            </div>
+                        </div>
+
+                        <button id="applyFilterBtn" class="btn btn-outline-dark w-100 mt-2 rounded-0">Apply Filters</button>
+                    </div>
+                </div>
+
+                <!-- Mobile Filter Offcanvas -->
+                <div class="offcanvas offcanvas-start" tabindex="-1" id="filterOffcanvas" aria-labelledby="filterOffcanvasLabel">
+                    <div class="offcanvas-header">
+                        <h5 class="offcanvas-title" id="filterOffcanvasLabel">Filters</h5>
+                        <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                    </div>
+                    <div class="offcanvas-body">
+                        <!-- Category Filter -->
+                        <div class="filter-group mb-4">
+                            <h6 class="text-uppercase letter-spacing-1 fw-bold mb-3 small">Category</h6>
+                            @foreach (var cat in ViewBag.Categories)
+                            {
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input filter-checkbox" type="checkbox" value="@cat.Id" data-type="category" id="mCat@cat.Id">
+                                    <label class="form-check-label text-muted" for="mCat@cat.Id">@cat.CategoryName</label>
+                                </div>
+                            }
+                        </div>
+
+                        <!-- Subcategory Filter -->
+                        <div class="filter-group mb-4">
+                            <h6 class="text-uppercase letter-spacing-1 fw-bold mb-3 small">Subcategory</h6>
+                            @foreach (var sub in ViewBag.SubCategories)
+                            {
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input filter-checkbox" type="checkbox" value="@sub.Id" data-type="subcategory" id="mSub@sub.Id">
+                                    <label class="form-check-label text-muted" for="mSub@sub.Id">@sub.SubName</label>
+                                </div>
+                            }
+                        </div>
+
+                        <!-- Manufacturer Filter -->
+                        <div class="filter-group mb-4">
+                            <h6 class="text-uppercase letter-spacing-1 fw-bold mb-3 small">Manufacturer</h6>
+                            @foreach (var mfg in ViewBag.Manufacturers)
+                            {
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input filter-checkbox" type="checkbox" value="@mfg.id" data-type="manufacturer" id="mMfg@mfg.id">
+                                    <label class="form-check-label text-muted" for="mMfg@mfg.id">@mfg.name</label>
+                                </div>
+                            }
+                        </div>
+
+                        <!-- Price Filter -->
+                        <div class="filter-group mb-4">
+                            <h6 class="text-uppercase letter-spacing-1 fw-bold mb-3 small">Price Range</h6>
+                            <div class="d-flex align-items-center gap-2">
+                                <input type="number" class="form-control form-control-sm rounded-0 filter-price" placeholder="Min" id="mMinPrice">
+                                <span class="text-muted">-</span>
+                                <input type="number" class="form-control form-control-sm rounded-0 filter-price" placeholder="Max" id="mMaxPrice">
+                            </div>
+                        </div>
+
+                        <button id="applyFilterBtnMobile" class="btn btn-outline-dark w-100 mt-2 rounded-0">Apply Filters</button>
+                    </div>
+                </div>
+
+                <!-- Product Grid -->
+                <div class="col-lg-9">
+                    <div id="productGrid">
+                        @Html.Partial("_ProductCardsPartial", Model)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+@section Scripts {
+    <script>
+    document.addEventListener("DOMContentLoaded", function() {
+
+        function applyFilters() {
+            // Collect checked values
+            let categoryIds = Array.from(document.querySelectorAll('.filter-checkbox[data-type="category"]:checked')).map(cb => cb.value);
+            let subCategoryIds = Array.from(document.querySelectorAll('.filter-checkbox[data-type="subcategory"]:checked')).map(cb => cb.value);
+            let manufacturerIds = Array.from(document.querySelectorAll('.filter-checkbox[data-type="manufacturer"]:checked')).map(cb => cb.value);
+
+            // Price values (desktop first, then mobile fallback)
+            let minPrice = document.getElementById('minPrice')?.value || document.getElementById('mMinPrice')?.value;
+            let maxPrice = document.getElementById('maxPrice')?.value || document.getElementById('mMaxPrice')?.value;
+
+            // Build query string
+            let params = new URLSearchParams();
+            categoryIds.forEach(id => params.append('categoryIds', id));
+            subCategoryIds.forEach(id => params.append('subCategoryIds', id));
+            manufacturerIds.forEach(id => params.append('manufacturerIds', id));
+            if(minPrice) params.append('minPrice', minPrice);
+            if(maxPrice) params.append('maxPrice', maxPrice);
+
+            // Fetch filtered products
+            fetch(`@Url.Action("FilterProducts", "Home")?${params.toString()}`)
+                .then(response => response.text())
+                .then(html => {
+                            document.getElementById('productGrid').innerHTML = html.trim() === '' ? "@if (!Model.Any()){<div class="text-center mt-5"><h5>No products found</h5><p>Try searching with different keywords.</p></div>}" : html;
+                });
+        }
+
+        // Add event listeners to checkboxes and price inputs
+        document.querySelectorAll('.filter-checkbox, .filter-price').forEach(el => el.addEventListener('change', applyFilters));
+
+        // Apply filter buttons (desktop + mobile)
+        document.getElementById('applyFilterBtn').addEventListener('click', applyFilters);
+        document.getElementById('applyFilterBtnMobile').addEventListener('click', function() {
+            applyFilters();
+            // Close mobile offcanvas
+            let offcanvasEl = document.getElementById('filterOffcanvas');
+            let bsOffcanvas = bootstrap.Offcanvas.getInstance(offcanvasEl);
+            if(!bsOffcanvas) bsOffcanvas = new bootstrap.Offcanvas(offcanvasEl);
+            bsOffcanvas.hide();
+        });
+
+    });
+    </script>
+}
+
+
+
+
+

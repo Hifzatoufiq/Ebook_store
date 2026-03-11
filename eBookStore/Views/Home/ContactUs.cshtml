@@ -1,0 +1,110 @@
+﻿@model eBookStore.Models.contactus
+
+@{
+    ViewData["Title"] = "ContactUs";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@* <h1>ContactUs</h1>
+
+<h4>contactus</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="ContactUs">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="name" class="control-label"></label>
+                <input asp-for="name" class="form-control" />
+                <span asp-validation-for="name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="email" class="control-label"></label>
+                <input asp-for="email" class="form-control" />
+                <span asp-validation-for="email" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="message" class="control-label"></label>
+                <input asp-for="message" class="form-control" />
+                <span asp-validation-for="message" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Send" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+
+
+
+
+
+
+
+
+ *@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<main>
+    <section class="py-5 mt-5">
+        <div class="container py-5">
+            <div class="row g-5">
+                <div class="col-lg-5">
+                    <span class="section-subtitle">Connect</span>
+                    <h2 class="section-title mb-4">Let's Start a <br>Conversation.</h2>
+                    <p class="mb-5">Whether you have a question about our collection or just want to talk about paper, we'd love to hear from you.</p>
+                    <div class="mb-4">
+                        <h4 class="h6 text-uppercase fw-bold opacity-50">Studio Address</h4>
+                        <p>Via dei Calzaiuoli, 12<br>50122 Firenze FI, Italy</p>
+                    </div>
+                    <div class="mb-4">
+                        <h4 class="h6 text-uppercase fw-bold opacity-50">Digital Correspondence</h4>
+                        <p>concierge@shardha.com</p>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+
+                    <form id="contactForm" asp-action="ContactUs" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <input asp-for="name" type="text" class="form-control" placeholder="YOUR NAME" required>
+                                <span asp-validation-for="name" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <input asp-for="email" type="email" class="form-control" placeholder="EMAIL ADDRESS" required>
+                                <span asp-validation-for="email" class="text-danger"></span>
+                            </div>
+                            <div class="col-12">
+                                <textarea asp-for="message" class="form-control" rows="6" placeholder="HOW CAN WE HELP?" required></textarea>
+                                <span asp-validation-for="message" class="text-danger"></span>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-lumina w-100 py-3">Send Inquiry</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+

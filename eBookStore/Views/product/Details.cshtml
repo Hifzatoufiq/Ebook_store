@@ -1,0 +1,153 @@
+﻿@* @model eBookStore.Models.product
+
+@{
+    ViewData["Title"] = "Details";
+    Layout = "~/Views/Shared/_dashboard.cshtml";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>product</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.name)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.name)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.description)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.description)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.price)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.price)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.imagepath)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.imagepath)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.quantity)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.quantity)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.productCode)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.productCode)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.category)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.category.Id)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.manufacturer)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.manufacturer.id)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.subCategory)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.subCategory.Id)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.id">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</div> *@
+
+
+
+
+@model eBookStore.Models.product
+
+@{
+    ViewData["Title"] = "Product Details";
+    Layout = "~/Views/Shared/_dashboard.cshtml";
+}
+
+<div class="space-y-8">
+
+    <!-- Page Header -->
+    <div class="flex items-center justify-between">
+        <h1 class="text-3xl font-bold text-gray-800">Product Details</h1>
+        <a asp-action="Index"
+           class="inline-flex items-center gap-2 bg-gray-200 text-gray-800 px-4 py-2 rounded-lg shadow-sm hover:bg-gray-300 transition">
+            Back to Products
+        </a>
+    </div>
+
+    <!-- Product Detail Card -->
+    <div class="bg-white rounded-xl shadow-sm p-8 flex flex-col lg:flex-row gap-8">
+
+        <!-- Left: Product Image -->
+        <div class="flex-1 flex justify-center">
+            <img src="~/uploads/@Model.imagepath"
+                 alt="@Model.name"
+                 class="w-full max-w-md h-auto object-cover rounded-xl shadow-md" />
+        </div>
+
+        <!-- Right: Product Info -->
+        <div class="flex-1 space-y-4">
+
+            <!-- Name and Code -->
+            <div>
+                <h2 class="text-2xl font-bold text-gray-800">@Model.name</h2>
+                <p class="text-sm text-gray-500">Product Code: <span class="font-semibold">@Model.productCode</span></p>
+            </div>
+
+            <!-- Price and Quantity -->
+            <div class="flex items-center gap-4">
+                <span class="text-2xl font-bold text-indigo-600">$@Model.price</span>
+                <span class="px-3 py-1 text-sm font-medium rounded-full
+                             @((Model.quantity > 10) ? "bg-green-100 text-green-700" : "bg-yellow-100 text-yellow-700")">
+                    @Model.quantity in stock
+                </span>
+            </div>
+
+            <!-- Categories -->
+            <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 text-xs bg-gray-100 text-gray-800 rounded-full">Category: @Model.category?.CategoryName</span>
+                <span class="px-3 py-1 text-xs bg-gray-100 text-gray-800 rounded-full">Subcategory: @Model.subCategory?.SubName</span>
+                <span class="px-3 py-1 text-xs bg-gray-100 text-gray-800 rounded-full">Manufacturer: @Model.manufacturer?.name</span>
+            </div>
+
+            <!-- Description -->
+            <div>
+                <h3 class="text-gray-600 font-medium">Description</h3>
+                <p class="text-gray-800">@Model.description</p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center gap-4 pt-4">
+                <a asp-action="Edit" asp-route-id="@Model.id"
+                   class="inline-flex items-center gap-1 px-4 py-2 bg-yellow-100 text-yellow-700 rounded-lg shadow-sm hover:bg-yellow-200 transition">
+                    <i class="bi bi-pencil-square"></i> Edit
+                </a>
+                <a asp-controller="product" asp-action="List"
+                   class="inline-flex items-center gap-1 px-4 py-2 bg-gray-100 text-gray-800 rounded-lg shadow-sm hover:bg-gray-200 transition">
+                    Back
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

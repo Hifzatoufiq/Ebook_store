@@ -1,0 +1,116 @@
+﻿@* @model eBookStore.Models.manufacturers
+
+@{
+    ViewData["Title"] = "Delete";
+    Layout = "~/Views/Shared/_dashboard.cshtml";
+}
+
+<h1>Delete</h1>
+
+<h3>Are you sure you want to delete this?</h3>
+<div>
+    <h4>manufacturers</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.code)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.code)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.name)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.name)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.contact)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.contact)
+        </dd>
+    </dl>
+    
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="id" />
+        <input type="submit" value="Delete" class="btn btn-danger" /> |
+        <a asp-action="Index">Back to List</a>
+    </form>
+</div> *@
+
+@model eBookStore.Models.manufacturers
+
+@{
+    ViewData["Title"] = "Delete Manufacturer";
+    Layout = "~/Views/Shared/_dashboard.cshtml";
+}
+
+<div class="space-y-6 max-w-2xl">
+
+    <!-- Page Header -->
+    <div>
+        <h1 class="text-2xl font-bold text-red-600">Delete Manufacturer</h1>
+        <p class="text-sm text-gray-500">
+            This action cannot be undone. Please confirm before deleting.
+        </p>
+    </div>
+
+    <!-- Warning Card -->
+    <div class="bg-white rounded-xl shadow-sm p-8 border border-red-100">
+
+        <!-- Warning Message -->
+        <div class="flex items-start gap-4 mb-6">
+            <div class="bg-red-100 text-red-600 p-3 rounded-full">
+                <i class="bi bi-exclamation-triangle text-xl"></i>
+            </div>
+
+            <div>
+                <h3 class="text-lg font-semibold text-gray-800">
+                    Are you sure you want to delete this manufacturer?
+                </h3>
+                <p class="text-sm text-gray-500">
+                    Deleting this manufacturer will permanently remove it from the system.
+                </p>
+            </div>
+        </div>
+
+        <!-- Manufacturer Info -->
+        <div class="bg-gray-50 rounded-lg p-5 space-y-4 mb-8">
+
+            <div class="flex justify-between">
+                <span class="text-sm font-medium text-gray-500">Code</span>
+                <span class="font-semibold text-gray-800">@Model.code</span>
+            </div>
+
+            <div class="flex justify-between">
+                <span class="text-sm font-medium text-gray-500">Name</span>
+                <span class="font-semibold text-gray-800">@Model.name</span>
+            </div>
+
+            <div class="flex justify-between">
+                <span class="text-sm font-medium text-gray-500">Contact</span>
+                <span class="font-semibold text-gray-800">@Model.contact</span>
+            </div>
+
+        </div>
+
+        <!-- Buttons -->
+        <form asp-action="Delete" class="flex justify-between items-center">
+            <input type="hidden" asp-for="id" />
+
+            <a asp-action="Index"
+               class="text-sm text-gray-500 hover:text-indigo-600 transition">
+                ← Cancel
+            </a>
+
+            <button type="submit"
+                    class="inline-flex items-center gap-2 bg-red-600 text-white px-5 py-2 rounded-lg shadow-sm hover:bg-red-700 transition">
+                <i class="bi bi-trash"></i>
+                Delete Permanently
+            </button>
+        </form>
+
+    </div>
+
+</div>

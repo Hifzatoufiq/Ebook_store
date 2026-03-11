@@ -1,0 +1,95 @@
+﻿@* @model eBookStore.Models.categories
+
+@{
+    ViewData["Title"] = "Details";
+    Layout = "~/Views/Shared/_dashboard.cshtml";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>categories</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.code)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.code)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.CategoryName)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.CategoryName)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</div> *@
+
+
+@model eBookStore.Models.categories
+
+@{
+    ViewData["Title"] = "Category Details";
+    Layout = "~/Views/Shared/_dashboard.cshtml";
+}
+
+<div class="space-y-6 max-w-3xl">
+
+    <!-- Page Header -->
+    <div>
+        <h1 class="text-2xl font-bold text-gray-800">Category Details</h1>
+        <p class="text-sm text-gray-500">View detailed information about this category.</p>
+    </div>
+
+    <!-- Details Card -->
+    <div class="bg-white rounded-xl shadow-sm p-8">
+
+        <div class="space-y-6">
+
+            <!-- Code -->
+            <div class="flex justify-between border-b pb-4">
+                <span class="text-sm font-medium text-gray-500">
+                    Category Code
+                </span>
+                <span class="text-gray-800 font-semibold">
+                    @Model.code
+                </span>
+            </div>
+
+            <!-- Category Name -->
+            <div class="flex justify-between">
+                <span class="text-sm font-medium text-gray-500">
+                    Category Name
+                </span>
+                <span class="text-gray-800 font-semibold">
+                    @Model.CategoryName
+                </span>
+            </div>
+
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex justify-between items-center pt-8">
+
+            <a asp-action="Index"
+               class="text-sm text-gray-500 hover:text-indigo-600 transition">
+                ← Back to List
+            </a>
+
+            <a asp-action="Edit"
+               asp-route-id="@Model?.Id"
+               class="inline-flex items-center gap-2 bg-indigo-600 text-white px-5 py-2 rounded-lg shadow-sm hover:bg-indigo-700 transition">
+                <i class="bi bi-pencil-square"></i>
+                Edit Category
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
