@@ -107,73 +107,40 @@ namespace eBookStore.Controllers
 
 
 
-public IActionResult Dashboard()
-    {
-        // Only allow admin
-        if (HttpContext.Session.GetString("UserRole") != "admin")
-        {
-            return RedirectToAction("login");
-        }
-
-        // Fetch data dynamically
-        var totalUsers = _context.Registers.Count();
-        //var totalOrders = _context.Orders.Count();
-        //var totalRevenue = _context.Orders
-            //.Where(o => o.Status == "Completed")
-            //.Sum(o => o.Total);
-
-        // Growth example (month-over-month)
-        //var currentMonthOrders = _context.Orders
-        //    .Where(o => o.OrderDate.Month == DateTime.Now.Month)
-        //    .Count();
-
-        //var lastMonthOrders = _context.Orders
-        //    .Where(o => o.OrderDate.Month == DateTime.Now.AddMonths(-1).Month)
-        //    .Count();
-
-        //double growthPercent = lastMonthOrders == 0
-        //    ? 100
-        //    : ((double)(currentMonthOrders - lastMonthOrders) / lastMonthOrders) * 100;
-
-        //// Top 3 products sold
-        //var topProducts = _context.OrderDetails
-        //    .Include(od => od.Product)
-        //    .GroupBy(od => new { od.ProductId, od.Product.name })
-        //    .Select(g => new
+        //public IActionResult Dashboard()
         //    {
-        //        ProductName = g.Key.name,
-        //        SoldCount = g.Sum(od => od.Quantity)
-        //    })
-        //    .OrderByDescending(x => x.SoldCount)
-        //    .Take(3)
-        //    .ToList();
+        //        // Only allow admin
+        //        if (HttpContext.Session.GetString("UserRole") != "admin")
+        //        {
+        //            return RedirectToAction("login");
+        //        }
 
-        // Recent 3 users
-        var recentUsers = _context.Registers
-            .OrderByDescending(static u => u.Id)
-            .Take(3)
-            .ToList();
+        //        // Fetch data dynamically
+        //        var totalUsers = _context.Registers.Count();
+        //        // Recent 3 users
+        //        var recentUsers = _context.Registers
+        //            .OrderByDescending(static u => u.Id)
+        //            .Take(3)
+        //            .ToList();
 
-        // Recent 3 orders
-        //var recentOrders = _context.Orders
-        //    .Include(o => o.User)
-        //    .OrderByDescending(o => o.OrderDate)
-        //    .Take(3)
-        //    .ToList();
+        //        // Pass data to ViewBag
+        //        ViewBag.TotalUsers = totalUsers;
+        //        ViewBag.RecentUsers = recentUsers;
 
-        // Pass data to ViewBag
-        ViewBag.TotalUsers = totalUsers;
-        //ViewBag.TotalOrders = totalOrders;
-        //ViewBag.TotalRevenue = totalRevenue;
-        //ViewBag.GrowthPercent = growthPercent;
-        //ViewBag.TopProducts = topProducts;
-        ViewBag.RecentUsers = recentUsers;
-        //ViewBag.RecentOrders = recentOrders;
 
-        return View();
-    }
 
-    public async Task<IActionResult> Logout()
+
+
+        //            ViewBag.NewOrdersCount = _context.Orderss
+        //      .Count(o => o.OrderStatus == "Pending");
+
+        //            return View();
+
+
+
+        //    }
+
+        public async Task<IActionResult> Logout()
         {
             await HttpContext.SignOutAsync(
                 CookieAuthenticationDefaults.AuthenticationScheme
@@ -182,6 +149,69 @@ public IActionResult Dashboard()
             HttpContext.Session.Clear();
 
             return RedirectToAction("Login");
+        }
+        
+
+
+        public IActionResult Dashboard()
+        {
+            // Only allow admin
+            if (HttpContext.Session.GetString("UserRole") != "admin")
+                return RedirectToAction("Login");
+
+            // Total users
+            ViewBag.TotalUsers = _context.Registers.Count();
+
+            // Recent 3 users
+            ViewBag.RecentUsers = _context.Registers
+                .OrderByDescending(u => u.Id)
+                .Take(3)
+                .ToList();
+
+            // Total orders
+            ViewBag.TotalOrders = _context.Orderss.Count();
+
+            // New orders (Pending)
+            ViewBag.NewOrdersCount = _context.Orderss
+                .Count(o => o.OrderStatus == "Pending");
+
+            // Total revenue (only completed/shipped/delivered orders)
+            ViewBag.TotalRevenue = _context.Orderss
+                .Where(o => o.OrderStatus == "Completed" || o.OrderStatus == "Shipped" || o.OrderStatus == "Delivered")
+                .Sum(o => o.TotalAmount);
+
+            // Growth example: compare last month revenue vs this month
+            var lastMonthRevenue = _context.Orderss
+                .Where(o => o.OrderDate.Month == DateTime.Now.AddMonths(-1).Month)
+                .Sum(o => (decimal?)o.TotalAmount) ?? 0;
+
+            var thisMonthRevenue = _context.Orderss
+                .Where(o => o.OrderDate.Month == DateTime.Now.Month)
+                .Sum(o => (decimal?)o.TotalAmount) ?? 0;
+
+            ViewBag.Growth = lastMonthRevenue == 0
+                ? 0
+                : ((thisMonthRevenue - lastMonthRevenue) / lastMonthRevenue) * 100;
+
+            // Recent 5 orders
+            ViewBag.RecentOrders = _context.Orderss
+                .OrderByDescending(o => o.OrderDate)
+                .Take(5)
+                .ToList();
+
+            // Top Products (based on sold quantity)
+            ViewBag.TopProducts = _context.OrderItemss
+                .GroupBy(x => x.ProductId)
+                .Select(g => new
+                {
+                    ProductName = g.First().Product.name,
+                    Sold = g.Sum(x => x.Quantity)
+                })
+                .OrderByDescending(x => x.Sold)
+                .Take(5)
+                .ToList();
+
+            return View();
         }
     }
 }

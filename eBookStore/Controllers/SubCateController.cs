@@ -126,6 +126,8 @@ namespace eBookStore.Controllers
 
         public async Task<IActionResult> Index()
         {
+            ViewBag.NewOrdersCount = _context.Orderss
+.Count(o => o.OrderStatus == "Pending");
             var subcategories = _context.subcategories
                                         .Include(s => s.category);
 

@@ -16,6 +16,8 @@ namespace eBookStore.Controllers
         // GET: Manufacturer
         public async Task<IActionResult> Index()
         {
+            ViewBag.NewOrdersCount = _context.Orderss
+.Count(o => o.OrderStatus == "Pending");
             return View(await _context.manufacturers.ToListAsync());
         }
 

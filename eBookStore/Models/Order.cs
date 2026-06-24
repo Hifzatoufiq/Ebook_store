@@ -27,7 +27,7 @@ namespace eBookStore.Models
         public string OrderStatus { get; set; } = "Pending";
 
         public DateTime OrderDate { get; set; }
-        [NotMapped]
+
         public List<OrderItem> OrderItems { get; set; } = new List<OrderItem>();
     }
 }

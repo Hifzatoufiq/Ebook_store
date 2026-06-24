@@ -12,9 +12,12 @@ namespace eBookStore.Controllers
         {
             _context = context;
         }
+
         // GET: Categories
         public async Task<IActionResult> Index()
         {
+            ViewBag.NewOrdersCount = _context.Orderss
+.Count(o => o.OrderStatus == "Pending");
             return View(await _context.Categories.ToListAsync());
         }
 

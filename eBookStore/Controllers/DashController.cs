@@ -15,6 +15,8 @@ namespace eBookStore.Controllers
         }
         public IActionResult Index()
         {
+            ViewBag.NewOrdersCount = _context.Orderss
+.Count(o => o.OrderStatus == "Pending");
             return View();
         }
         [Authorize]
@@ -35,6 +37,8 @@ namespace eBookStore.Controllers
                              u.Phone
                          })
                          .ToList();
+            ViewBag.NewOrdersCount = _context.Orderss
+.Count(o => o.OrderStatus == "Pending");
 
             return View(users);
         }

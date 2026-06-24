@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using System.Reflection.Metadata.Ecma335;
 using System.Security.Claims;
 
 namespace eBookStore.Controllers
@@ -28,6 +29,7 @@ namespace eBookStore.Controllers
         .Take(8)            // only take the first 8 products
         .ToListAsync();
 
+
             return View(products);
         }
         // =========================
@@ -40,6 +42,8 @@ namespace eBookStore.Controllers
         .Include(p => p.manufacturer)
         .Include(p => p.subCategory)
         .ToListAsync();
+            ViewBag.NewOrdersCount = _context.Orderss
+.Count(o => o.OrderStatus == "Pending");
 
             return View(products);
         }
@@ -562,10 +566,12 @@ namespace eBookStore.Controllers
             {
                 cartItem.quantity = model.quantity;
                 _context.SaveChanges();
-            }
+            }   
 
             return Json(new { success = true });
         
         }
+
+
     }
 }
